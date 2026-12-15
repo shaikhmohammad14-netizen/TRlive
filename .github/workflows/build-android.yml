@@ -13,10 +13,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Android project
+      - name: Extract original Android project
         run: |
           test -f TR-Live.zip
           unzip -q TR-Live.zip -d extracted
+
+      - name: Apply TR Live v1.1 source redesign and tracking fixes
+        run: python3 updates/apply.py
 
       - name: Locate Gradle project
         id: locate
@@ -24,8 +27,8 @@ jobs:
         run: |
           PROJECT_DIR="$(find extracted -type f -name settings.gradle.kts -print -quit | xargs -r dirname)"
           if [ -z "$PROJECT_DIR" ] || [ ! -f "$PROJECT_DIR/app/build.gradle.kts" ]; then
-            echo "Could not find settings.gradle.kts and app/build.gradle.kts in the extracted archive."
-            find extracted -maxdepth 4 -type f | sort
+            echo "Could not find settings.gradle.kts and app/build.gradle.kts."
+            find extracted -maxdepth 5 -type f | sort
             exit 1
           fi
           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
@@ -48,6 +51,6 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: TR-Live-debug-apk
+          name: TR-Live-v1.1-debug-apk
           path: ${{ steps.locate.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
