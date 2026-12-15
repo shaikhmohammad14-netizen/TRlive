@@ -392,15 +392,15 @@ fun Train3D(modifier: Modifier = Modifier) {
         drawOval(Color.Black.copy(.42f), Offset(w * .10f, h * .78f), Size(w * .82f, h * .13f))
         val body = Path().apply {
             moveTo(w * .12f, h * .42f); lineTo(w * .23f, h * .20f)
-            quadraticTo(w * .29f, h * .10f, w * .43f, h * .10f)
-            lineTo(w * .78f, h * .10f); quadraticTo(w * .89f, h * .12f, w * .91f, h * .28f)
+            cubicTo(w * .27f, h * .1333f, w * .3367f, h * .10f, w * .43f, h * .10f)
+            lineTo(w * .78f, h * .10f); cubicTo(w * .8533f, h * .1133f, w * .89f, h * .2267f, w * .91f, h * .28f)
             lineTo(w * .91f, h * .70f); lineTo(w * .12f, h * .70f); close()
         }
         drawPath(body, Brush.verticalGradient(listOf(Color(0xFFF4F7FC), Color(0xFF9EAFC2), Color(0xFF46566A)), 0f, h))
         // Front face gives the train a forward-facing 3D silhouette.
         val nose = Path().apply {
             moveTo(w * .12f, h * .42f); lineTo(w * .23f, h * .20f)
-            quadraticTo(w * .29f, h * .10f, w * .43f, h * .10f)
+            cubicTo(w * .27f, h * .1333f, w * .3367f, h * .10f, w * .43f, h * .10f)
             lineTo(w * .43f, h * .70f); lineTo(w * .12f, h * .70f); close()
         }
         drawPath(nose, Brush.horizontalGradient(listOf(Color(0xFFE8F0FA), Color(0xFF71849B)), w * .12f, w * .43f))
